@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oluwanifesimi Adeyemo | Cloud & DevOps Engineer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #005fa3;
+      --primary-dark: #004080;
+      --secondary: #eef3f8;
+      --text: #2d2d2d;
+      --light: #ffffff;
+      --gray: #444;
+    }
+    body.dark-mode {
+      --primary: #90caf9;
+      --primary-dark: #1565c0;
+      --secondary: #181a1b;
+      --text: #e0e0e0;
+      --light: #23272a;
+      --gray: #b0b0b0;
+      background-color: var(--secondary);
+      color: var(--text);
+      background-image: linear-gradient(135deg, #23272a 0%, #181a1b 100%);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--secondary);
+      color: var(--text);
+      line-height: 1.6;
+      background-image: linear-gradient(135deg, #e3f0ff 0%, #f5faff 40%, #cce3f6 100%);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    
+    /* Navbar */
+    nav {
+      background-color: var(--light);
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .navbar {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background-image: url('oluwanifesimik.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.7);
+      z-index: 1;
+    }
+    .hero > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      color: var(--primary);
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    section h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+    
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .skill {
+      background-color: var(--primary);
+      color: var(--light);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    /* Projects Carousel */
+    .projects-carousel-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .projects-carousel {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(.77,0,.18,1);
+      will-change: transform;
+    }
+    .project-card {
+      min-width: 300px;
+      max-width: 350px;
+      flex: 0 0 80%;
+      margin: 0 20px;
+      background-color: var(--light);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .project-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .project-info {
+      padding: 1.5rem;
+    }
+    
+    .project-info h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .project-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 2;
+      opacity: 0.8;
+    }
+    .carousel-nav.left {
+      left: 10px;
+    }
+    .carousel-nav.right {
+      right: 10px;
+    }
+    .carousel-nav:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    
+    /* Experience Section */
+    .experience-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .experience-card {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+      background-color: var(--light);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      border: 1px solid rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .experience-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .experience-header {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .experience-header h3 {
+      color: var(--primary);
+      margin: 0 0 5px 0;
+    }
+
+    .experience-date {
+      color: var(--gray);
+      font-style: italic;
+      margin: 5px 0;
+      font-size: 0.9rem;
+    }
+
+    .experience-company {
+      font-weight: 600;
+      color: var(--text);
+      margin: 10px 0 0 0;
+    }
+
+    .experience-details {
+      padding-left: 20px;
+      margin-top: 15px;
+    }
+
+    .experience-details li {
+      margin-bottom: 10px;
+      position: relative;
+      line-height: 1.5;
+    }
+    
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .contact-icon {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: var(--light);
+      color: var(--text);
+    }
+    
+    .contact-form button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    
+    .contact-form button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Form Alerts */
+    .form-alert {
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-weight: 500;
+      animation: fadeIn 0.3s ease-out;
+      display: none;
+    }
+    
+    .form-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .form-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fa-spinner {
+      margin-right: 8px;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    /* Dark mode toggle */
+    .dark-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      margin-left: 1rem;
+      transition: color 0.3s;
+    }
+    .dark-toggle:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .projects-carousel-container {
+        max-width: 100%;
+      }
+      .project-card {
+        min-width: 90vw;
+        max-width: 95vw;
+        margin: 0 5px;
+      }
+
+      .experience-card {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="navbar">
+      <a href="#" class="logo">Oluwanifesimi Portfolio</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Oluwanifesimi Adeyemo</h1>
+    <p>Cloud & DevOps Engineer passionate about building scalable systems and automating infrastructure.</p>
+    <div class="social-links">
+      <a href="https://github.com/oluwank" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/oluwanifesimi-adeyemo-a087a0372" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://dev.to/adeyemo" target="_blank"><i class="fab fa-dev"></i></a>
+    </div>
+    <a href="Adeyemo_Oluwanifesimi_Resume.pdf" download style="margin-top:2rem; display:inline-block; padding:0.7rem 1.5rem; background:var(--primary); color:#fff; border:none; border-radius:8px; font-size:1.1rem; font-weight:500; text-decoration:none;">
+      <i class="fas fa-download"></i> Resume
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <div>
+        <p>Cloud & DevOps Engineer with a strong foundation in IT support and a growing expertise in cloud. Skilled in managing infrastructure, troubleshooting technical issues, and deploying solutions using Microsoft Azure tools.</p>
+        <p>I'm currently pursuing my Microsoft Azure Administrator (AZ-104) certification and actively contributing to open-source DevOps projects.</p>
+      </div>
+      <div>
+        <h3>Key Skills</h3>
+        <div class="skills">
+          <span class="skill">Microsoft Azure</span>
+          <span class="skill">Docker</span>
+          <span class="skill">Terraform</span>
+          <span class="skill">Kubernetes</span>
+          <span class="skill">GitHub Actions</span>
+          <span class="skill">Azure DevOps</span>
+          <span class="skill">WordPress</span>
+          <span class="skill">Figma</span>
+          <span class="skill">Canva</span>
+          <span class="skill">Microsoft Office</span>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:1rem;">
+          <a href="Adeyemo_Oluwanifesimi_Resume.pdf" target="_blank" style="padding:0.5rem 1.2rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center;">
+            <i class="fas fa-file-alt"></i> View Resume
+          </a>
+          <a href="nkcredentials.pdf" target="_blank" style="padding:0.5rem 1.2rem; background:var(--primary-dark); color:#fff; border:none; border-radius:6px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center;">
+            <i class="fas fa-certificate"></i> View Certification
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-carousel-container">
+      <button class="carousel-nav left" id="carouselLeft">&#8592;</button>
+      <div class="projects-carousel" id="projectsCarousel">
+        <div class="project-card">
+          <img src="project4.jpg" alt="Azure Automation" class="project-img">
+          <div class="project-info">
+            <h3>Provide shared file storage for company offices</h3>
+            <p>To streamline collaboration across multiple departments and locations, I successfully implemented a centralized shared file storage system for our company. I set up secure file shares using Azure Files, defined role-based access control, enabled encryption, and configured remote access.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/provide-shared-file-storage-for-the-company-offices-opo" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project3.png" alt="AKS Cluster" class="project-img">
+          <div class="project-info">
+            <h3>Provide private storage for internal company documents</h3>
+            <p>I designed and deployed a private storage solution using Azure Blob Storage with restricted access. I implemented encryption at rest, network isolation, and role-based access control.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/provide-private-storage-for-internal-company-documents-5885" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project2.jpg" alt="CI/CD Pipeline" class="project-img">
+          <div class="project-info">
+            <h3>Storage for a public website</h3>
+            <p>Designed and implemented a reliable cloud-based storage system for a publicly accessible website. This project ensures seamless data hosting, improved accessibility, and scalability while maintaining security best practices.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/provide-storage-for-the-public-website-274d" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project5.jpg" alt="CI/CD Pipeline" class="project-img">
+          <div class="project-info">
+            <h3>Provide storage for the IT department testing and training</h3>
+            <p>Developed a secure and organized storage system to support the IT department's testing and training initiatives. This solution ensures efficient data access, version control, and scalability for internal resources.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/provide-storage-for-the-it-department-testing-and-training-1m3o" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project6.jpg" alt="Azure VM" class="project-img">
+          <div class="project-info">
+            <h3>How to create a virtual machine in Microsoft Azure</h3>
+            <p>Deployed a Windows 11 virtual machine using the Azure Portal through a step-by-step setup. This project involved selecting a resource group, configuring VM basics, setting disk and network options.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/how-to-create-a-virtual-machine-in-microsoft-azure-4nii" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project7.jpg" alt="Azure VM Management" class="project-img">
+          <div class="project-info">
+            <h3>How to manage a Virtual Machine in Microsoft Azure</h3>
+            <p>Configured and optimized virtual machines in Microsoft Azure by performing key management tasks such as stopping/deallocating VMs, resizing for performance, attaching data disks.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/how-to-manage-virtual-machines-1mkf" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project8.jpg" alt="Azure Storage" class="project-img">
+          <div class="project-info">
+            <h3>How to control storage access in Microsoft Azure</h3>
+            <p>Implemented secure access controls for Azure Storage by configuring shared access signatures (SAS), rotating access keys, and managing container permissions.</p>
+            <div class="project-links">
+              <a href="https://dev.to/adeyemo/how-to-control-storage-access-in-microsoft-azure-5f1d" target="_blank"><i class="fas fa-book-open"></i> Article</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-nav right" id="carouselRight">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="experience-container">
+      <!-- Experience 1 -->
+      <div class="experience-card">
+        <div class="experience-header">
+          <h3>Junior Cloud Engineer</h3>
+          <p class="experience-date">June 2025 - Present</p>
+          <p class="experience-company">Skill.Sch Limited, Abuja, Nigeria</p>
+        </div>
+        <ul class="experience-details">
+          <li>Managed virtual machines and cloud resources in Microsoft Azure</li>
+          <li>Controlled storage access using SAS tokens and key rotation</li>
+          <li>Set up auto-shutdown and performance-based resizing for VMs</li>
+          <li>Configured RDP access and maintained secure networking settings</li>
+          <li>Supported cloud migrations and optimized cost strategies</li>
+          <li>Implemented Managed Identity to streamline secure resource access across services</li>
+          <li>Provisioned secure Storage Accounts and enabled Soft Delete to prevent accidental data loss</li>
+        </ul>
+      </div>
+
+      <!-- Experience 2 -->
+      <div class="experience-card">
+        <div class="experience-header">
+          <h3>IT Support Technician</h3>
+          <p class="experience-date">Jan 2024 - June 2025</p>
+          <p class="experience-company">AAVABRANDS MANUFACTURING LIMITED ABML, Lagos, Nigeria</p>
+        </div>
+        <ul class="experience-details">
+          <li>Installed and maintained IT infrastructure across departments</li>
+          <li>Resolved hardware/software issues to minimize downtime</li>
+          <li>Documented technical solutions and improved asset accountability</li>
+          <li>Repairs of computer hardware • Networking</li>
+          <li>Used ticketing systems to track and resolve incidents and service requests</li>
+          <li>Collaborated with IT teams to support system updates and maintenance</li>
+          <li>Prepared and maintained CapEx and OpEx reports for financial planning</li>
+          <li>Coordinated provisional payment details and ensured accurate monthly payment scheduling and processing.</li>
+          <li>Oversaw asset tagging procedures and ensured accessories were accounted for and properly documented.</li>
+        </ul>
+      </div>
+      <!-- Experience 3 -->
+      <div class="experience-card">
+        <div class="experience-header">
+          <h3>IT Support Intern</h3>
+          <p class="experience-date">Jan 2019 - Feb 2020</p>
+          <p class="experience-company">Nigeria Port Authority, Lagos, Nigeria</p>
+        </div>
+        <ul class="experience-details">
+          <li>Resolved 70% of tickets on first contact via phone/email.</li>
+          <li>Authored troubleshooting guides, improving self-service resolution by 60%.</li>
+          <li>maintenance of computers within the office</li>
+          <li>Repairs of computer hardware • Networking</li>
+          <li>Assisted with system installations, upgrades, and configurations, ensuring minimal disruption to business operations.</li>
+          <li>Monitored IT systems for performance issues and supported network connectivity troubleshooting for remote users</li>
+          <li>Networking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with Formspree Integration -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope contact-icon"></i>
+          <span>nifesimitolu@yahoo.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone contact-icon"></i>
+          <span>+234 701 476 2801, +234 807 142 7685</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt contact-icon"></i>
+          <span>Lagos, Nigeria</span>
+        </div>
+      </div>
+      
+      <!-- Updated Form with Formspree -->
+      <div class="contact-form-container">
+        <form id="contactForm" class="contact-form" action="https://formspree.io/f/xjkoorob" method="POST">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          <input type="hidden" name="_subject" value="New Message from Portfolio">
+          <input type="text" name="_gotcha" style="display:none">
+          <button type="submit" id="submitBtn">
+            <span id="buttonText">Send Message</span>
+            <i id="submitSpinner" class="fas fa-spinner fa-spin" style="display:none"></i>
+          </button>
+        </form>
+        <div id="formAlert" class="form-alert" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Oluwanifesimi Adeyemo. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const darkToggle = document.getElementById('darkToggle');
+    darkToggle.addEventListener('click', function() {
+      document.body.classList.toggle('dark-mode');
+      this.innerHTML = document.body.classList.contains('dark-mode')
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
+    });
+
+    // Projects carousel logic
+    const carousel = document.getElementById('projectsCarousel');
+    const leftBtn = document.getElementById('carouselLeft');
+    const rightBtn = document.getElementById('carouselRight');
+    const cards = carousel.querySelectorAll('.project-card');
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      const cardWidth = cards[0].offsetWidth + 40;
+      carousel.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+      leftBtn.disabled = currentIndex === 0;
+      rightBtn.disabled = currentIndex >= cards.length - 1;
+    }
+
+    leftBtn.addEventListener('click', () => {
+      if (currentIndex > 0) currentIndex--;
+      updateCarousel();
+    });
+
+    rightBtn.addEventListener('click', () => {
+      if (currentIndex < cards.length - 1) currentIndex++;
+      updateCarousel();
+    });
+
+    window.addEventListener('resize', updateCarousel);
+    updateCarousel();
+
+    // Enhanced Formspree Form Handling
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const buttonText = document.getElementById('buttonText');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const formAlert = document.getElementById('formAlert');
+
+    contactForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      buttonText.textContent = 'Sending...';
+      submitSpinner.style.display = 'inline-block';
+      formAlert.style.display = 'none';
+      
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          // Success
+          formAlert.textContent = 'Message sent successfully!';
+          formAlert.className = 'form-alert form-success';
+          formAlert.style.display = 'block';
+          contactForm.reset();
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        // Error
+        formAlert.textContent = 'Oops! Something went wrong. Please try again.';
+        formAlert.className = 'form-alert form-error';
+        formAlert.style.display = 'block';
+        console.error('Form submission error:', error);
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        buttonText.textContent = 'Send Message';
+        submitSpinner.style.display = 'none';
+        
+        // Hide alert after 5 seconds
+        if (formAlert.style.display === 'block') {
+          setTimeout(() => {
+            formAlert.style.display = 'none';
+          }, 5000);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
